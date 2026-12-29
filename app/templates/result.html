@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">Screening result</h2>
+  <p>
+    <span class="badge {{ 'tb' if r.label == 'Tuberculosis' else 'normal' }}">{{ r.label }}</span>
+    &nbsp; TB probability: <b>{{ '%.1f' % (r.tb_probability * 100) }}%</b>
+    &nbsp; · Risk: <b>{{ r.risk }}</b>
+  </p>
+  <div class="bar"><span style="width:{{ (r.tb_probability * 100) | round(1) }}%"></span></div>
+  <p class="note">Patient {{ r.patient_id }} · {{ r.patient_name }} · Age {{ r.age or '-' }} · {{ r.gender }} · {{ r.created_at }} · Record #{{ r.id }}</p>
+</div>
+<div class="card imgs">
+  <div><b>Pre-processed X-ray (CLAHE)</b><img src="{{ url_for('static', filename=r.image_file) }}" alt="X-ray"></div>
+  <div><b>Grad-CAM: regions driving the TB score</b><img src="{{ url_for('static', filename=r.gradcam_file) }}" alt="Grad-CAM"></div>
+</div>
+{% endblock %}
